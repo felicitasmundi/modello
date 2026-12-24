@@ -97,6 +97,12 @@ h2.t{font-size:clamp(32px,9vw,52px)}
 .yts{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding-bottom:2px}.yts::-webkit-scrollbar{display:none}
 .yt{flex:none;width:min(70%,260px);scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;color:var(--testo);text-decoration:none;font:600 18px/1.15 "Cormorant Garamond",serif}
 .yt img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;border:1px solid var(--fine)}
+.cass{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -4px;padding:2px 4px 6px;scrollbar-width:none}.cass::-webkit-scrollbar{display:none}
+.cs{flex:0 0 min(46%,220px);scroll-snap-align:start;display:flex;flex-direction:column;gap:3px;padding:8px;border-radius:16px;background:linear-gradient(160deg,rgba(24,34,78,.85),rgba(12,18,46,.8));border:1px solid color-mix(in srgb,#6FA8D6 50%,transparent)}
+.cs .foto{min-height:54px;justify-content:center;padding:6px}.cs b{font:600 19px "Cormorant Garamond",serif}.cs b i,.cs span{color:var(--oro2);font-style:normal}.cs span{font-size:14px}.cs .pz{font-weight:600;color:var(--testo)}
+.compra-c{margin-top:4px;min-height:40px;border-radius:12px;background:linear-gradient(135deg,var(--oro2),var(--oro));color:#0a1430;font-weight:600;font-size:16px}
+.ing.due{grid-template-columns:1fr 1fr}.ing.due .ig{flex-direction:row;align-items:center;min-height:50px;padding:8px 10px}
+@media(min-width:700px){.cs{flex-basis:220px}.cs .foto{min-height:110px}}
 .fatto{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:16px;background:linear-gradient(135deg,var(--oro2),var(--oro));color:#0a1430;font-weight:600;font-size:17px}
 .fatto.inizia{align-self:center;min-height:56px;padding:0 30px;font-size:20px}
 .fatto.si{background:rgba(255,255,255,.08);color:var(--oro2);border:1px solid rgba(212,175,106,.5)}
@@ -186,7 +192,7 @@ var TAPPE=[
  {n:"Alimenti",c:[500,490],z:2.1,parti:["pane","pomodori","limone","melanzana","carote"]}];
 /* gli ingranaggi: i cinque tasti di sempre. In «Metti in pratica» compaiono quelli che servono alla tappa */
 var ING=[["emporio","il prodotto"],["giornale","l'articolo"],["azione","l'assistenza"]];
-/* Gab 24/12 23:31: «per metti in pratica in vicinati ci vuole / emporio : le cassette / lunario : articolo sulla partenza / espandi : attiva vicinato /proponi prodotto» */
+/* SUPERATO da Gab 23:40 («ha meno senso mettere lunario ed espandi, cioè mostriamo cosa c e»): in Metti in pratica dei Vicinati restano solo le cassette. Gab 24/12 23:31: «per metti in pratica in vicinati ci vuole / emporio : le cassette / lunario : articolo sulla partenza / espandi : attiva vicinato /proponi prodotto» */
 var ING0=[["emporio","le cassette"],["giornale","l'articolo sulla partenza"],["azione","attiva un vicinato · proponi un prodotto"]];
 var TASTI={
  giornale:{c:[540,-20],z:1.2,parti:[]},obiettivi:{c:[543,335],z:1.5,parti:["case"]},azione:{c:[540,380],z:.86,parti:[]},
@@ -279,7 +285,7 @@ function costruisci(){
   K=[{x:540,y:400,z:1,t:-1,d:0}];
   TAPPE.forEach(function(tp,i){
     h+='<section class="sez"><h2 class="t">'+esc(tp.n)+'</h2>'+(tp.testo?"":i===1?'<button class="ig antv" data-v="cervello" data-q="'+esc(tp.n)+'"><img alt="" src="'+D.alim.img+'"><span class="tx"><span class="l1">'+esc(D.alim.lead)+'</span><i class="l2">'+esc(D.alim.cit)+'</i></span></button>':vuota("una riga"))+(tp.testo?tp.testo.map(function(p){return '<p class="tx">'+esc(p)+'</p>'}).join(""):"")+'<button class="ig solo" data-v="cervello" data-q="'+esc(tp.n)+'" style="--kb:'+COL.cervello+'">'+ICO.cervello+'<span><b>Coscienza</b><small>per saperne di più</small></span></button></section>';
-    h+='<section class="sez"><span class="et">'+esc(tp.n)+' <i>· Metti in pratica</i></span>'+(i===0?"":vuota("il passo vero"))+'<div class="ing">'+(i===0?ING0:ING).map(function(g){return '<button class="ig" data-v="'+g[0]+'"'+(i===0?' data-q="vdc"':'')+' style="--kb:'+COL[g[0]]+'">'+ICO[g[0]]+'<span><b>'+NOME[g[0]]+'</b><small>'+g[1]+'</small></span></button>'}).join("")+'</div><button class="fatto" data-t="'+i+'">Fatto</button></section>';
+    h+='<section class="sez"><span class="et">'+esc(tp.n)+' <i>· Metti in pratica</i></span>'+(i===0?'<div class="cass">'+[1,2,3].map(function(){return '<div class="cs"><div class="vuota foto">foto</div><b>Cassetta <i>[ nome ]</i></b><span>[ cosa c\u2019è dentro ]</span><span class="pz">[ prezzo ]</span><button type="button" class="compra-c">Acquista</button></div>'}).join("")+'</div>':vuota("il passo vero"))+(i===0?"":'<div class="ing">'+ING.map(function(g){return '<button class="ig" data-v="'+g[0]+'" style="--kb:'+COL[g[0]]+'">'+ICO[g[0]]+'<span><b>'+NOME[g[0]]+'</b><small>'+g[1]+'</small></span></button>'}).join("")+'</div>')+'<button class="fatto" data-t="'+i+'">Fatto</button></section>';
     K.push({x:tp.c[0],y:tp.c[1],z:tp.z,t:i,d:0},{x:tp.c[0],y:tp.c[1]+10,z:tp.z*.8,t:i,d:1})});
   h+='<section class="sez cop"><span class="sopra">Vicinati del Cibo</span><button class="fatto inizia" data-v="azione">Inizia il percorso</button></section>';K.push({x:540,y:400,z:1,t:5,d:0});
   pag.innerHTML=h;SEZ=[].slice.call(pag.querySelectorAll(".sez"));
@@ -361,7 +367,7 @@ function parti(){cancelAnimationFrame(raf);intro=true;introFine=false;mis=fermo?
   costruisci();pag.scrollTop=0;misura();semina();t0=performance.now();if(fermo){t0-=20000;S.forEach(function(s){s.rit=0})}
   raf=requestAnimationFrame(disegna)}
 pag.addEventListener("scroll",leggiScorri,{passive:true});
-pag.addEventListener("click",function(e){var g=e.target.closest(".ig");if(g){vaiTasto(g.dataset.v,true,g.dataset.q||"");return}
+pag.addEventListener("click",function(e){if(e.target.closest(".compra-c")){foglio('<div class="compro"><div><span class="et">Emporio</span><h2>Cassetta [ nome ]</h2><p>[ cosa c\u2019è dentro ]</p><p class="prezzo">[ prezzo ]</p><p class="nota">[ qui si apre la scheda della cassetta col carrello, quando le cassette sono nell\u2019Emporio ]</p></div></div>');return}var g=e.target.closest(".ig");if(g){vaiTasto(g.dataset.v,true,g.dataset.q||"");return}
   var f=e.target.closest(".fatto");if(f&&f.dataset.v){vaiTasto(f.dataset.v);return}if(f){var i=+f.dataset.t;f.classList.add("si");f.textContent="Fatto ✓";vaiSez(1+(i+1)*2);return}
   if(e.target.closest(".scorri"))vaiSez(1)});
 pan.addEventListener("click",function(e){var L=e.target.closest("#leggo");if(L){var q=e.target.closest("[data-lg]");if(q)lgVai(+q.dataset.lg);else if(e.target.closest("#lg-prima"))lgVai(lgO-1);else if(e.target.closest("#lg-dopo"))lgVai(lgO+1);else{var E=$("lg-elenco");E.hidden=!E.hidden;$("lg-qui").setAttribute("aria-expanded",String(!E.hidden))}return}lgChiudi();if(e.target.closest(".compra")){foglio('<div class="compro"><img alt="La copertina del libro La cucina degli Hare Krishna" src="'+document.querySelector(".fig.libro").src+'"><div><span class="et">Libri</span><h2>La cucina degli Hare Krishna</h2><p>Adiraj Das</p><p class="prezzo">8 €</p><button type="button" class="paga">Acquista</button><p class="manca">[qui si apre il pagamento del libro, come dalla sua scheda; oggi la scheda dice «Presto in vendita» perché manca la spedizione]</p></div></div>');return}var rf=e.target.closest(".rif");if(rf){var fo=$("alim-fonti");if(fo)lgA(fo);return}var g=e.target.closest(".par");if(g){storia(+g.dataset.pg);return}var b=e.target.closest(".st");if(b&&b.dataset.d!=null){var x=D.doc[+b.dataset.d];foglio('<span class="et">Vicinati del cibo · Modello Sardegna · ottobre 2026</span><h2>'+esc(x.t)+"</h2>"+x.p.map(function(t){return "<p>"+esc(t)+"</p>"}).join(""));return}if(b)apriStoria(+b.dataset.i)});
