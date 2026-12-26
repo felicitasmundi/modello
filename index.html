@@ -109,7 +109,7 @@ h2.t{font-size:clamp(32px,9vw,52px)}
 .fatto.si{background:rgba(255,255,255,.08);color:var(--oro2);border:1px solid rgba(212,175,106,.5)}
 /* la mappa delle tappe: cinque tappe, tre profondità */
 #mappa{position:absolute;right:6px;top:8px;bottom:8px;z-index:5;display:flex;flex-direction:column;justify-content:center;gap:9px;transition:opacity .5s}
-.modo-tasto #mappa,.intro #mappa{opacity:0;pointer-events:none}
+.modo-tasto #mappa{opacity:0;pointer-events:none}
 .tp{display:flex;flex-direction:column;gap:4px;align-items:center;padding:3px 6px}
 .tp u{display:block;width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.22);transition:all .4s;text-decoration:none}
 .tp u.vista{background:rgba(243,220,166,.6)}
@@ -142,8 +142,6 @@ nav button.qui{color:var(--testo)}
 nav button.qui svg{color:var(--kb);filter:drop-shadow(0 0 9px var(--kb));transform:translateY(-3px) scale(1.18)}
 nav button.qui::after{content:"";position:absolute;bottom:-3px;width:18px;height:3px;border-radius:3px;background:var(--kb);box-shadow:0 0 10px var(--kb)}
 .ui{transition:opacity 1s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
-.intro .ui{opacity:0;transform:translateY(14px);pointer-events:none}
-.intro #pag{overflow:hidden}
 #velo{position:absolute;inset:0;z-index:8;background:rgba(3,6,20,.6);opacity:0;pointer-events:none;transition:opacity .3s}
 #foglio{position:absolute;left:0;right:0;bottom:0;z-index:9;max-height:82%;overflow:auto;padding:18px 20px 30px;border-radius:28px 28px 0 0;background:linear-gradient(170deg,#202b62,#111a44);border-top:1px solid var(--bordo);transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);max-width:760px;margin:0 auto}
 .ap #velo{opacity:1;pointer-events:auto}.ap #foglio{transform:none}
@@ -203,7 +201,8 @@ var V={base:{parti:[]}};
 var W,H,dpr,k0,A=[0,0],S=[],F=[],t0=0,raf=0,ult=0,ur=0,mis=0,fr=0,frT=0;
 var cam={x:540,y:400,z:1},tgt={x:540,y:400,z:1},intro=true,introFine=false,modo="percorso",tasto=null,fuoco=[],lunaOn=false,rgb=RGB.base,pg=0;
 var pag=$("pag"),pan=$("tasto"),SEZ=[],K=[],visto=[0,0,0,0,0],fatto=[0,0,0,0,0],quiT=-1,quiD=0,fermoDa=0;
-var T={forma:2.2,fatta:5.8,colore:5.6,pieno:7.2,tuffo:7.6};
+/* 26/12 (Gab: «accorcia o velocizza l apertura da rete neuronale a ciotola»): da 7,6 s a 2 s; titolo e tasti ci sono da subito; un tocco o uno scorrimento la chiude */
+var T={forma:.15,fatta:1.5,colore:1.15,pieno:2,tuffo:2};
 var LUCE=["obiettivi","cervello","azione","emporio","emporio"],CRGB=[RGB.obiettivi,RGB.cervello,RGB.azione,RGB.emporio,RGB.emporio];
 function rnd(a,b){return a+Math.random()*(b-a)}
 function ease(x){x=x<0?0:x>1?1:x;return x*x*(3-2*x)}
@@ -215,7 +214,7 @@ function metticam(){var z=cam.z;cio.style.transform="translate("+(A[0]-cam.x*k0*
 function px(bx){return A[0]+(bx-cam.x)*k0*cam.z}function py(by){return A[1]+(by-cam.y)*k0*cam.z}
 var lunaI=[],nottiI=[],lunaE=[];
 function semina(){
-  S=G.p.map(function(p,i){var a=rnd(0,6.283),v=rnd(8,26);return{i:i,gx:p[0],gy:p[1],parte:G.nomi[p[2]],bx:p[0],by:p[1],fx:rnd(0,W),fy:rnd(0,H),vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:rnd(.7,1.7),f:rnd(0,6.283),rit:rnd(0,1.4)+(p[1]/G.h)*.9,vel:rnd(1.6,3.4),k:0,sx:0,sy:0,lx:0,ly:0,ruolo:0,w:0,via:0}});
+  S=G.p.map(function(p,i){var a=rnd(0,6.283),v=rnd(8,26);return{i:i,gx:p[0],gy:p[1],parte:G.nomi[p[2]],bx:p[0],by:p[1],fx:rnd(0,W),fy:rnd(0,H),vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:rnd(.7,1.7),f:rnd(0,6.283),rit:rnd(0,.3)+(p[1]/G.h)*.25,vel:rnd(1.6,3.4),k:0,sx:0,sy:0,lx:0,ly:0,ruolo:0,w:0,via:0}});
   var alte=S.slice().sort(function(a,b){return a.gy-b.gy}).slice(0,56);alte.sort(function(a,b){return a.gx-b.gx});
   lunaI=[];nottiI=[];lunaE=[];
   alte.forEach(function(s,j){if(j%7==3&&nottiI.length<8){var n=nottiI.length,an=Math.PI*(1.08+.84*n/7);s.lx=LUNA[0]+Math.cos(an)*255;s.ly=LUNA[1]+125+Math.sin(an)*215;s.ruolo=2;nottiI.push(s.i)}
@@ -230,7 +229,7 @@ function disegna(now){
   if(lontano>.6)fermoDa=now;
   if(!intro&&now-fermoDa>900&&now-ur<33)return;ur=now;
   var dt=Math.min(.05,(now-(ult||now))/1000);ult=now;
-  if(!mis){if(t<1.5){fr++;frT+=dt}else{mis=1;if(fr&&frT/fr>.05){lento=true;t0=now-20000;t=20;S.forEach(function(s){s.rit=0})}}}
+  if(!mis){if(t<.5){fr++;frT+=dt}else{mis=1;if(fr&&frT/fr>.05){lento=true;t0=now-20000;t=20;S.forEach(function(s){s.rit=0})}}}
   var kf=ease((t-T.forma)/(T.fatta-T.forma)),kc=ease((t-T.colore)/(T.pieno-T.colore));
   if(intro){cio.style.opacity=kc;if(t>T.tuffo&&!introFine){introFine=true;intro=false;app.classList.remove("intro");cio.style.opacity=1}}
   /* lo sguardo segue la sua meta con dolcezza: è lo scorrere della pagina, o il tasto, a muoverlo */
@@ -252,7 +251,7 @@ function disegna(now){
     cx.fillStyle=gr;cx.beginPath();cx.arc(mx,my,mr*2.4,0,6.283);cx.fill();
     cx.fillStyle="rgba(255,248,224,"+(.2*pg).toFixed(3)+")";cx.beginPath();cx.arc(mx,my,mr,0,6.283);cx.fill()}
   for(i=0;i<n;i++){s=S[i];
-    var k=intro?ease((t-T.forma-s.rit)/2.1):1;s.k=k;
+    var k=intro?ease((t-T.forma-s.rit)/.95):1;s.k=k;
     if(k<1){s.fx+=s.vx*dt;s.fy+=s.vy*dt;if(s.fx<-20)s.fx=W+20;if(s.fx>W+20)s.fx=-20;if(s.fy<-20)s.fy=H+20;if(s.fy>H+20)s.fy=-20}
     var tx=s.gx,ty=s.gy;if(s.ruolo&&lunaOn&&!intro){tx=s.lx;ty=s.ly}
     var q2=1-Math.exp(-dt*s.vel);s.bx+=(tx-s.bx)*q2;s.by+=(ty-s.by)*q2;
@@ -350,7 +349,7 @@ function cerca(q){app.classList.remove("lungo");var n=norm(q.trim()),l;
   else l=TAPPE.map(function(tp){return[tp.n,"Percorso del cibo"]}).concat(D.cerca).filter(function(x){return norm(x[0]+" "+x[1]).indexOf(n)>=0}).slice(0,12);
   $("ris").innerHTML=l.length?l.map(function(x){return "<p>"+esc(x[0])+"<small>"+esc(x[1])+"</small></p>"}).join(""):"<p>Nessuna voce.</p>"}
 function vaiTasto(v,storia,q){
-  if(intro)return;
+  salta();
   if(modo==="tasto"&&tasto===v){percorso();return}
   var eraP=modo==="percorso";modo="tasto";tasto=v;app.classList.add("modo-tasto");app.setAttribute("data-v",v);app.style.setProperty("--k",COL[v]);
   document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("qui",b.dataset.v===v)});
@@ -376,10 +375,12 @@ pag.addEventListener("click",function(e){if(e.target.closest(".compra-c")){fogli
 pan.addEventListener("click",function(e){var L=e.target.closest("#leggo");if(L){var q=e.target.closest("[data-lg]");if(q)lgVai(+q.dataset.lg);else if(e.target.closest("#lg-prima"))lgVai(lgO-1);else if(e.target.closest("#lg-dopo"))lgVai(lgO+1);else{var E=$("lg-elenco");E.hidden=!E.hidden;$("lg-qui").setAttribute("aria-expanded",String(!E.hidden))}return}lgChiudi();if(e.target.closest(".compra")){foglio('<div class="compro"><img alt="La copertina del libro La cucina degli Hare Krishna" src="'+document.querySelector(".fig.libro").src+'"><div><span class="et">Libri</span><h2>La cucina degli Hare Krishna</h2><p>Adiraj Das</p><p class="prezzo">8 €</p><button type="button" class="paga">Acquista</button><p class="manca">[qui si apre il pagamento del libro, come dalla sua scheda; oggi la scheda dice «Presto in vendita» perché manca la spedizione]</p></div></div>');return}var rf=e.target.closest(".rif");if(rf){var fo=$("alim-fonti");if(fo)lgA(fo);return}var g=e.target.closest(".par");if(g){storia(+g.dataset.pg);return}var b=e.target.closest(".st");if(b&&b.dataset.d!=null){var x=D.doc[+b.dataset.d];foglio('<span class="et">Vicinati del cibo · Modello Sardegna · ottobre 2026</span><h2>'+esc(x.t)+"</h2>"+x.p.map(function(t){return "<p>"+esc(t)+"</p>"}).join(""));return}if(b)apriStoria(+b.dataset.i)});
 $("mappa").addEventListener("click",function(e){var b=e.target.closest(".tp");if(b)vaiSez(1+(+b.dataset.t)*2)});
 $("nav").addEventListener("click",function(e){var b=e.target.closest("button");if(b)vaiTasto(b.dataset.v)});
-$("dove").addEventListener("click",function(){if(intro)return;if(modo==="tasto")percorso();else pag.scrollTo({top:0,behavior:fermo?"auto":"smooth"})});
+$("dove").addEventListener("click",function(){if(modo==="tasto")percorso();else pag.scrollTo({top:0,behavior:fermo?"auto":"smooth"})});
 $("velo").addEventListener("click",chiudi);
 $("cond").addEventListener("click",function(){var c=this,t=c.textContent,fatto=function(){c.textContent="Link copiato";setTimeout(function(){c.textContent=t},1600)};if(navigator.share){navigator.share({title:document.title,url:location.href}).catch(function(){})}else if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(location.href).then(fatto,fatto);else fatto()});
 $("rivedi").addEventListener("click",function(){lento=false;parti()});
+function salta(e){if(!intro||(e&&e.target&&e.target.closest&&e.target.closest("#rivedi")))return;t0=performance.now()-20000;ult=0;S.forEach(function(s){s.rit=0});introFine=true;intro=false;app.classList.remove("intro");cio.style.opacity=1}
+["pointerdown","wheel","touchmove","keydown"].forEach(function(n){addEventListener(n,salta,{passive:true,capture:true})});pag.addEventListener("scroll",function(){if(pag.scrollTop>4)salta()},{passive:true});
 addEventListener("popstate",function(){if(app.classList.contains("ap"))chiudi();percorso(false)});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")chiudi()});
 var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(misura,150)});
