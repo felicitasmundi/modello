@@ -32,14 +32,15 @@ h1{font:600 44px/1.02 "Cormorant Garamond",serif;margin:8px 0 10px}
 h3{font:600 29px/1.1 "Cormorant Garamond",serif;margin:30px 0 10px;scroll-margin-top:120px}
 h4{font:600 15px "DM Sans",sans-serif;letter-spacing:.14em;color:var(--oro);margin:22px 0 8px;display:flex;align-items:center;gap:10px}h4::after{content:"";flex:1;height:1px;background:var(--fine)}
 p{margin:0 0 13px}ul{margin:0 0 14px;padding-left:22px}li{margin-bottom:6px}
-#testo{color:#EDE6D6}#testo p,#testo li{font-size:var(--fs,20px);line-height:1.68;max-width:34em;margin-bottom:18px;letter-spacing:.005em}#testo h3{margin-top:40px}#testo .ps{margin-bottom:16px}
+/* 26/12 (Gab 14:13: «ho grandi difficolta a leggere sia dal mac che dal telefono in questa modalità»): fondo pieno sotto al testo, testo grande, sezioni chiuse all'apertura */
+#testo{color:var(--testo);background:#0c1538;border:1px solid var(--fine);border-radius:22px;padding:6px 22px 26px}#testo p,#testo li{font-size:var(--fs,24px);line-height:1.6;max-width:34em;margin-bottom:18px;letter-spacing:.005em}#testo h3{margin-top:40px}#testo .ps{margin-bottom:16px}
 q{font-style:italic;font-family:"Cormorant Garamond",serif;font-size:1.12em;quotes:"«" "»"}.ps b{color:var(--oro);font-weight:600}
 .par{display:inline;padding:0;background:none;border:0;font:inherit;color:#fff;text-decoration:underline;text-decoration-color:var(--oro);text-decoration-thickness:2px;text-underline-offset:4px}
 .fig{display:block;width:100%;height:auto;border-radius:18px;margin:4px 0 16px}.fig.chiara{background:#fff;padding:6px}
 .vid{display:block;text-decoration:none;color:var(--testo);margin:4px 0 18px}
 .vid .vi{position:relative;display:block;border-radius:18px;overflow:hidden;border:1px solid var(--fine)}.vid img{display:block;width:100%;height:auto}
 .vid i{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(10,20,48,.72);border:1px solid #fff8}.vid i::after{content:"";position:absolute;left:26px;top:20px;border-left:19px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent}
-.vid .vt{display:block;font-size:15.5px;margin-top:6px;color:var(--oro)}
+.vid .vt{display:block;font-size:18px;margin-top:6px;color:var(--oro)}
 .cred{display:block;font-size:13px;color:rgba(245,240,230,.6);margin-top:6px}
 .eroe img[src$=".jpg"]:not(.m){border-radius:18px}
 .cit{margin:6px 0 20px;padding:4px 0 4px 18px;border-left:3px solid var(--oro);max-width:34em}.cit blockquote{margin:0;font:500 italic 23px/1.4 "Cormorant Garamond",serif}.cit figcaption{font-size:14.5px;color:var(--oro);margin-top:6px}
@@ -60,7 +61,7 @@ q{font-style:italic;font-family:"Cormorant Garamond",serif;font-size:1.12em;quot
 .cv{display:flex;flex-direction:column;text-align:left;background:rgba(26,33,72,.62);border:1px solid var(--fine);border-radius:24px;padding:0;overflow:hidden;color:var(--testo);cursor:pointer;font:inherit}
 .cv .im{display:block;height:170px;background:rgba(4,7,22,.5)}.cv .im img{display:block;width:100%;height:100%;object-fit:contain}
 .cv .tx{display:block;padding:16px 20px 20px}.cv b{display:block;font:500 30px/1.1 "Cormorant Garamond",serif;margin-bottom:8px}
-.cv .ld{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:18px;line-height:1.45;color:#EDE6D6}
+.cv .ld{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:20px;line-height:1.45;color:#EDE6D6}
 .cv .ct{display:block;font:500 italic 20px/1.35 "Cormorant Garamond",serif;margin-top:10px;padding-left:12px;border-left:3px solid var(--oro)}
 .cv .va{display:inline-block;margin-top:14px;font-size:18px;color:var(--oro)}
 #testo blockquote{margin:6px 0 20px;padding:4px 0 4px 18px;border-left:3px solid var(--oro);font:500 italic 23px/1.4 "Cormorant Garamond",serif;max-width:34em}
@@ -121,7 +122,7 @@ function disegna(id,dove){var v=M[id];qui=id;chiudi();document.title=v.n+" · Fe
     '<h3 id="'+id+'-ia">Indice analitico</h3><div class="ia">'+v.ind.map(function(x){return x[1]==="s"?'<button data-s="'+x[2]+'">'+esc(x[0])+'</button>':'<button data-v="'+x[2]+'">'+esc(x[0])+'<small>voce</small></button>'}).join("")+'</div>'+
     '<h3 id="'+id+'-vc">Voci collegate</h3><div class="coll">'+vicine.map(function(o){return '<button class="pill" data-v="'+o+'">'+esc(M[o].n)+' ›</button>'}).join("")+'</div></div>'+
     '<aside id="lato"><span class="et">In questa voce</span>'+v.sez.concat([[id+"-ia","Indice analitico"],[id+"-vc","Voci collegate"]]).map(function(s){return '<button data-s="'+s[0]+'">'+esc(s[1])+'</button>'}).join("")+'</aside></div>';
-  sezioni();tutte(true);leggoFai(v);
+  sezioni();tutte(false);leggoFai(v);
   if(dove&&$(dove)){apri($(dove).closest(".sz"),true);$(dove).scrollIntoView()}else pag.scrollTop=0}
 function primaFrase(t){t=t.replace(/\s+/g," ").trim();var m=t.match(/^.{40,}?[.!?»](?=\s|$)/);t=m?m[0]:t;return t.length>190?t.slice(0,180).replace(/\s+\S*$/,"")+"…":t}
 function sezioni(){var T=$("testo"),hh=[].slice.call(T.querySelectorAll("h3")).filter(function(h){return !/-(ia|vc)$/.test(h.id)});
@@ -170,7 +171,7 @@ document.addEventListener("click",function(e){
   var s=e.target.closest("[data-s]");if(s){sez(s.dataset.s);return}
   chiudi()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){chiudi();leggoChiudi();document.body.classList.remove("cp")}if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".sz>h3")){e.preventDefault();e.target.click()}});
-var FS=[20,22.5,25,18],fi=0;try{fi=+(localStorage.getItem("modello_aa")||0)||0}catch(e){}
+var FS=[24,27,30,21],fi=0;try{fi=+(localStorage.getItem("modello_aa")||0)||0}catch(e){}
 function aa(){document.documentElement.style.setProperty("--fs",FS[fi%FS.length]+"px")}aa();
 $("aa").addEventListener("click",function(){fi=(fi+1)%FS.length;aa();try{localStorage.setItem("modello_aa",fi)}catch(e){}});
 $("ind-b").addEventListener("click",function(){if(!M[qui].casa)sez(qui+"-ia")});
