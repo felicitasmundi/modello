@@ -14,6 +14,7 @@ body{font:400 18.5px/1.55 "DM Sans",system-ui,sans-serif;color:var(--testo);back
 body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff8,transparent 60%),radial-gradient(1px 1px at 72% 9%,#fff7,transparent 60%),radial-gradient(1.4px 1.4px at 88% 42%,#fff6,transparent 60%),radial-gradient(1px 1px at 33% 61%,#fff5,transparent 60%),radial-gradient(1.2px 1.2px at 55% 30%,#fff6,transparent 60%),radial-gradient(1px 1px at 8% 80%,#fff5,transparent 60%),radial-gradient(1.3px 1.3px at 93% 77%,#fff5,transparent 60%)}
 button{font:inherit;color:inherit;cursor:pointer}
 #su{position:fixed;z-index:6;top:0;left:0;right:0;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;background:#0d1638;border-bottom:1px solid var(--fine)}
+html.leggendo #su{box-shadow:0 9px 0 #0d1638}
 #riga{display:flex;gap:8px;align-items:center}
 #cerca{flex:1 1 0;min-width:0;height:42px;border-radius:999px;border:1px solid var(--fine);background:rgba(255,255,255,.07);padding:0 16px;font:inherit;font-size:16.5px;color:var(--testo);outline:0}#cerca::placeholder{color:rgba(245,240,230,.6)}#cerca:focus{border-color:var(--etere)}
 #r2{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;margin-top:7px}#dove{flex:1;min-width:0;margin-top:0!important}#ind-b{flex:0 0 auto;height:34px!important;font-size:14.5px!important;border-color:rgba(212,175,106,.55)!important}
@@ -140,7 +141,7 @@ function leggoFai(v){LT=v.sez.concat([[v.id+"-ia","Indice analitico"],[v.id+"-vc
   $("lg-elenco").innerHTML=LT.map(function(s,i){return '<button type="button" data-lg="'+i+'">'+esc(s[1])+'</button>'}).join("");setTimeout(leggoOra,0)}
 function leggoVai(i){if(i<0||i>=LT.length)return;leggoChiudi();sez(LT[i][0])}
 function leggoOra(){var b=$("leggo"),t=$("testo"),giu=$("su").getBoundingClientRect().bottom;if(!t||LT.length<3){b.hidden=true;return}
-  b.style.top=(giu+8)+"px";document.documentElement.style.setProperty("--sm",Math.round(giu+78)+"px");b.hidden=t.getBoundingClientRect().top>giu+40;if(b.hidden){leggoChiudi();return}
+  b.style.top=(giu+8)+"px";document.documentElement.style.setProperty("--sm",Math.round(giu+78)+"px");b.hidden=t.getBoundingClientRect().top>giu+40;document.documentElement.classList.toggle("leggendo",!b.hidden);if(b.hidden){leggoChiudi();return}
   var i=0;LT.forEach(function(s,k){var e=$(s[0]);if(e&&e.getBoundingClientRect().top<giu+100)i=k});lOra=i;
   $("lg-nome").textContent=LT[i][1];$("lg-prima").disabled=i===0;$("lg-dopo").disabled=i===LT.length-1;
   [].forEach.call($("lg-elenco").children,function(a,k){a.classList.toggle("qui",k===i)})}
